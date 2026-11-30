@@ -38,7 +38,13 @@ PulsePressure = SystolicBP - DiastolicBP
 
 ## Main results
 
-The included independent-test leaderboard reports:
+![Hold-out AUROC and AUPRC for seven R models](figures/holdout_benchmark.png)
+
+LightGBM led the seven R models on both AUROC and AUPRC. Naive Bayes
+had sensitivity 1.000 and specificity 0.000 at the script's 0.5 cutoff,
+illustrating why ranking metrics and threshold-based metrics should be read together.
+
+The included hold-out leaderboard reports:
 
 | Model | AUROC | AUPRC | Sensitivity | Specificity | Accuracy |
 |---|---:|---:|---:|---:|---:|
@@ -50,43 +56,54 @@ The included independent-test leaderboard reports:
 | SVM | 0.813 | 0.741 | 0.848 | 0.572 | 0.751 |
 | kNN | 0.682 | 0.535 | 0.874 | 0.322 | 0.678 |
 
-These values are stored in `leaderboard_test_final.csv`. They describe this
+These values are stored in [the hold-out leaderboard](results/leaderboard_test_final.csv). They describe this
 specific split and should not be interpreted as external clinical validation.
 
 The full group report also evaluates a Python TabNet model and describes a
 Shiny application and an R package. Their source code is not present in this
 folder, so they are not claimed as reproducible components of this repository.
 
+## Model interpretation
+
+![LightGBM SHAP summary with ADL and MMSE as the leading features](figures/SHAP_Summary_LightGBM_LogOdds.png)
+
+The saved SHAP analysis explains LightGBM scores in log-odds using the full
+dataset. ADL and MMSE have the largest mean absolute contributions in this
+analysis. The figure describes the fitted model's behaviour.
+
 ## Repository structure
 
-| File | Purpose |
+| Directory | Purpose |
 |---|---|
-| `ML_design.R` | Preprocessing, model training, cross-validation, test evaluation, and model export |
-| `SHAP.R` | Load the exported LightGBM model and generate a SHAP summary visualisation |
-| `performance.R` | Comparative performance figure including the report’s TabNet result |
-| `performance_compare.R` | ROC and precision-recall comparison for LightGBM and elastic net |
-| `alzheimers_disease_data.csv` | Public Alzheimer’s disease dataset used by the R pipeline |
-| `leaderboard_train_cv.csv` | Five-fold training-set cross-validation results |
-| `leaderboard_test_final.csv` | Independent hold-out results |
-| `*.rds`, `*.txt` | Saved model artifacts |
-| `*.png` | Generated result and interpretability figures |
+| [scripts/](scripts/) | Training, evaluation and plotting scripts |
+| [data/](data/) | Source dataset used by the R pipeline |
+| [models/](models/) | Saved random forest, elastic net and LightGBM models |
+| [results/](results/) | Training cross-validation and hold-out leaderboards |
+| [figures/](figures/) | Benchmark chart, SHAP summary and original report comparison |
 
 ## Run the analysis
 
 ### Requirements
 
 - R 4.x
-- The R packages listed at the top of `ML_design.R`
+- The R packages listed at the top of `scripts/ML_design.R` and `scripts/SHAP.R`
 
 From the repository root:
 
 ```bash
-Rscript ML_design.R
-Rscript SHAP.R
+Rscript scripts/ML_design.R
+Rscript scripts/SHAP.R
+Rscript scripts/plot_benchmark.R
 ```
 
 The scripts install missing R packages automatically. LightGBM installation
 can require a working C/C++ toolchain on some systems.
+
+`scripts/plot_benchmark.R` uses base R and can regenerate the benchmark chart
+directly from the included leaderboard. `scripts/performance.R` generates
+the original report comparison, which includes the separately reported TabNet
+result. `scripts/performance_compare.R` uses objects from the training script
+and must be sourced in the same R session after `scripts/ML_design.R`.
 
 ## Data source
 

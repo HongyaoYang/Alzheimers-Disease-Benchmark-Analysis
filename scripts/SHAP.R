@@ -36,7 +36,7 @@ if (worker_count > 1) {
 # 1. 数据读取与预处理
 # =======================================================
 # 请确保路径正确
-data_path <- "alzheimers_disease_data.csv"
+data_path <- "data/alzheimers_disease_data.csv"
 
 if(!file.exists(data_path)) stop("Error: File not found. Check the path!")
 data <- read.csv(data_path)
@@ -74,9 +74,9 @@ if(any(is.na(data_matrix))) {
 # =======================================================
 # 3. 加载主训练流程导出的 LightGBM 模型
 # =======================================================
-model_path <- "final_model_lgb.txt"
+model_path <- "models/final_model_lgb.txt"
 if (!file.exists(model_path)) {
-  stop("Error: LightGBM model not found. Run ML_design.R first.")
+  stop("LightGBM model not found. Run Rscript scripts/ML_design.R from the repository root.")
 }
 lgb_model <- lgb.load(model_path)
 print("✅ Exported LightGBM model loaded.")
@@ -95,7 +95,8 @@ sv <- shapviz(lgb_model, X_pred = data_matrix)
 # =======================================================
 
 # 设置文件名
-output_filename <- "SHAP_Summary_LightGBM_LogOdds.png"
+dir.create("figures", showWarnings = FALSE)
+output_filename <- "figures/SHAP_Summary_LightGBM_LogOdds.png"
 
 # 打开绘图设备
 png(output_filename, width = 10, height = 6, units = "in", res = 300)

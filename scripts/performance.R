@@ -86,4 +86,5 @@ p <- ggplot(df_long, aes(x = Model, y = Score, fill = Metric)) +
   )
 
 print(p)
-ggsave("matric_compare.png", plot = p, width = 10, height = 7, dpi = 300)
+dir.create("figures", showWarnings = FALSE)
+ggsave("figures/matric_compare.png", plot = p, width = 10, height = 7, dpi = 300)

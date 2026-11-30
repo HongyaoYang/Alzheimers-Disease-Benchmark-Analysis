@@ -49,7 +49,7 @@ if (worker_count > 1) {
 # ==============================================================================
 # 1. Data Loading & Preprocessing
 # ==============================================================================
-data_path <- "alzheimers_disease_data.csv"
+data_path <- "data/alzheimers_disease_data.csv"
 if(!file.exists(data_path)) stop("Error: Dataset not found. Verify file path.")
 data <- read.csv(data_path)
 
@@ -236,7 +236,8 @@ leaderboard_train <- leaderboard_train %>%
   mutate_at(vars(AUC, PRC, Sensitivity, Specificity, Accuracy), as.numeric) %>%
   arrange(desc(AUC))
 
-write.csv(leaderboard_train, "leaderboard_train_cv.csv", row.names = FALSE)
+dir.create("results", showWarnings = FALSE)
+write.csv(leaderboard_train, "results/leaderboard_train_cv.csv", row.names = FALSE)
 
 # --- B. Generate Test Leaderboard (Independent Test Set) ---
 print("Evaluating on Independent Test Set...")
@@ -259,7 +260,7 @@ leaderboard_test <- leaderboard_test %>%
   mutate_at(vars(AUC, PRC, Sensitivity, Specificity, Accuracy), as.numeric) %>%
   arrange(desc(AUC))
 
-write.csv(leaderboard_test, "leaderboard_test_final.csv", row.names = FALSE)
+write.csv(leaderboard_test, "results/leaderboard_test_final.csv", row.names = FALSE)
 
 # --- D. Output Results ---
 print("============================================================")
@@ -286,8 +287,9 @@ ggplot(leaderboard_test, aes(x = reorder(Model, -AUC), y = AUC)) +
 # 6. Model Archival
 # ==============================================================================
 print("Archiving optimal model artifacts...")
-saveRDS(model_rf, "final_model_rf.rds")
-saveRDS(model_enet, "final_model_enet.rds")
-lgb.save(model_lgb, "final_model_lgb.txt")
+dir.create("models", showWarnings = FALSE)
+saveRDS(model_rf, "models/final_model_rf.rds")
+saveRDS(model_enet, "models/final_model_enet.rds")
+lgb.save(model_lgb, "models/final_model_lgb.txt")
 
 print("Pipeline execution terminated successfully.")
