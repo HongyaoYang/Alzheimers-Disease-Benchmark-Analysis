@@ -4,7 +4,7 @@
 
 Seven classifiers were evaluated on the same held-out records. **LightGBM** ranked highest on AUROC (0.873) and AUPRC (0.811). Naive Bayes illustrates why ranking alone is insufficient: at the chosen cutoff it detected every positive case but classified every negative case as positive too.
 
-This is Hongyao Yang’s R analysis for the BIO215 group capstone at Xi’an Jiaotong-Liverpool University. The study uses one public dataset and does not establish clinical validity.
+This is a R analysis for the BIO215 group capstone led by Hongyao Yang at Xi’an Jiaotong-Liverpool University. 
 
 [Results](#main-results) · [SHAP](#model-interpretation) · [Run](#run-the-analysis) · [Dataset](#data-source)
 
