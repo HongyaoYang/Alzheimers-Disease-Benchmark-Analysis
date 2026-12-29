@@ -1,50 +1,18 @@
 # Alzheimer’s Disease Benchmark Analysis
 
-BIO215 Capstone Project - classical machine-learning workflow for
-Alzheimer’s disease classification using structured clinical data.
+![Language: R](https://img.shields.io/badge/Language-R-254463?style=flat-square) ![Models: 7](https://img.shields.io/badge/Models-7-08776F?style=flat-square) ![Validation: 5 folds](https://img.shields.io/badge/Validation-5%20folds-525968?style=flat-square)
 
-This repository contains the R-based part of the group project: data
-preprocessing, seven-model benchmarking, independent hold-out evaluation,
-model artifacts, performance visualisation, and LightGBM SHAP analysis.
+Seven classifiers were evaluated on the same held-out records. **LightGBM** ranked highest on AUROC (0.873) and AUPRC (0.811). Naive Bayes illustrates why ranking alone is insufficient: at the chosen cutoff it detected every positive case but classified every negative case as positive too.
 
-> **Research-use disclaimer:** This is an educational project, not a validated
-> clinical diagnostic system. The results must not be used for medical
-> decision-making.
+This is Hongyao Yang’s R analysis for the BIO215 group capstone at Xi’an Jiaotong-Liverpool University. The study uses one public dataset and does not establish clinical validity.
 
-## Study overview
-
-The pipeline compares:
-
-- Logistic regression
-- Elastic net
-- Naive Bayes
-- Random forest
-- Support vector machine with an RBF kernel
-- k-nearest neighbours
-- LightGBM
-
-The data are split using stratified sampling:
-
-- 80% training data
-- 20% independent hold-out test data
-- Five-fold stratified cross-validation within the training set
-
-`PatientID`, `DoctorInCharge`, and `FunctionalAssessment` are removed before
-training. Pulse pressure is derived as:
-
-```text
-PulsePressure = SystolicBP - DiastolicBP
-```
+[Results](#main-results) · [SHAP](#model-interpretation) · [Run](#run-the-analysis) · [Dataset](#data-source)
 
 ## Main results
 
 ![Hold-out AUROC and AUPRC for seven R models](figures/holdout_benchmark.png)
 
-LightGBM led the seven R models on both AUROC and AUPRC. Naive Bayes
-had sensitivity 1.000 and specificity 0.000 at the script's 0.5 cutoff,
-illustrating why ranking metrics and threshold-based metrics should be read together.
-
-The included hold-out leaderboard reports:
+The hold-out leaderboard reports both ranking and threshold-dependent metrics:
 
 | Model | AUROC | AUPRC | Sensitivity | Specificity | Accuracy |
 |---|---:|---:|---:|---:|---:|
@@ -70,6 +38,21 @@ folder, so they are not claimed as reproducible components of this repository.
 The saved SHAP analysis explains LightGBM scores in log-odds using the full
 dataset. ADL and MMSE have the largest mean absolute contributions in this
 analysis. The figure describes the fitted model's behaviour.
+
+## Study overview
+
+All seven models use the same stratified split:
+
+- 80% training data
+- 20% independent hold-out test data
+- Five-fold stratified cross-validation within the training set
+
+`PatientID`, `DoctorInCharge`, and `FunctionalAssessment` are removed before
+training. Pulse pressure is derived as:
+
+```text
+PulsePressure = SystolicBP - DiastolicBP
+```
 
 ## Repository structure
 
