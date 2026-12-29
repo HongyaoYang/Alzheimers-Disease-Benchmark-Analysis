@@ -113,7 +113,3 @@ clinical, cognitive, functional, and behavioural variables.
 Machine-learning modelling, analysis, and visualisation in this repository were
 developed by Hongyao Yang as part of BIO215 at Xi’an
 Jiaotong-Liverpool University.
-
-The original report credits the wider group for the web application, R package,
-writing, and discussion contributions. The report itself is not included here
-because its cover contains student identifiers.
