@@ -1,6 +1,6 @@
 # Alzheimer’s Disease Benchmark Analysis
 
-![Language: R](https://img.shields.io/badge/Language-R-254463?style=flat-square) ![Models: 7](https://img.shields.io/badge/Models-7-08776F?style=flat-square) ![Validation: 5 folds](https://img.shields.io/badge/Validation-5%20folds-525968?style=flat-square)
+[![Language: R](https://img.shields.io/badge/Language-R-254463?style=flat-square)](scripts/ML_design.R) [![Models: 7](https://img.shields.io/badge/Models-7-08776F?style=flat-square)](#main-results) [![Validation: 5 folds](https://img.shields.io/badge/Validation-5%20folds-525968?style=flat-square)](#study-overview)
 
 Seven classifiers were evaluated on the same held-out records. **LightGBM** ranked highest on AUROC (0.873) and AUPRC (0.811). Naive Bayes illustrates why ranking alone is insufficient: at the chosen cutoff it detected every positive case but classified every negative case as positive too.
 
